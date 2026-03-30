@@ -1,0 +1,92 @@
+
+
+<%- include('../layouts/header') %>
+
+
+<div class="container d-flex  flex-column align-items-center justify-content-center min-vh-100">
+
+
+<div class="p-5">
+
+  <h1>Dashboard</h1>
+<% if (typeof message !== 'undefined') { %>
+<h3><%= message %></h3>
+<% } %>
+
+</div>
+
+<div class="p-5" >
+<table class="table table-bordered table-hover table-striped align-middle text-center">
+  <tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Mobile</th>
+    <th>Image</th>
+    <th>Verified</th>
+    <th>Action</th>
+  </tr>
+
+  <% if (users && users.length > 0) { %>
+
+    <% for (let i = 0; i < users.length; i++) { %>
+      <tr>
+        <td><%= users[i].name %></td>
+        <td><%= users[i].email %></td>
+        <td><%= users[i].mobile %></td>
+
+        <td>
+          <img 
+            src="/userImages/<%= users[i].image %>" 
+            alt="<%= users[i].image %>" 
+            width="100px" 
+            height="100px"
+          />
+        </td>
+
+        <td>
+          <% if (users[i].is_verified === 0) { %>
+            Not Verified
+          <% } else { %>
+            Verified
+          <% } %>
+        </td>
+        <td>
+          <a href="/admin/edit-user?id=<%= users[i]._id %>">Edit</a>
+          <!-- <a href="/admin/delete-user?id=<%= users[i]._id %>">Delete</a> -->
+           <a 
+             href="/admin/delete-user?id=<%= users[i]._id %>" 
+             class="btn btn-danger btn-sm delete-btn"
+             onclick="return confirmDelete()">
+               Delete
+           </a>
+        </td>
+      </tr>
+    <% } %>
+
+  <% } else { %>
+    <tr>
+      <td colspan="5">Users Not Found</td>
+    </tr>
+  <% } %>
+
+</table>
+
+
+</div>
+
+
+<div class="p-5">
+<a href="/admin/new-user" class="me-3">Add new user</a>
+<a href="/admin/home">Go to Home</a>
+</div >
+
+</div>
+
+<script>
+  function confirmDelete() {
+    return confirm("Are you sure you want to delete this user?");
+  }
+</script>
+
+
+<%- include('../layouts/footer') %>

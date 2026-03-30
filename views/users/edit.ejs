@@ -1,0 +1,50 @@
+<%- include('../layouts/header') %>
+
+<div class="container min-vh-100 d-flex align-items-center justify-content-center">
+
+
+  
+  
+  <div class="card p-4">
+
+    <h3 class="text-center mb-4">Edit Profile</h3>
+
+    <div class="text-center mb-3">
+      <img src="/userImages/<%= user.image %>" 
+           class="rounded-circle img-thumbnail"
+           width="120" height="120"
+           alt="Profile Image">
+    </div>
+
+    <form action="" method="post" enctype="multipart/form-data">
+
+      <div class="mb-3 ms-5 text-center">
+        <input type="file" name="image" >
+      </div>
+
+      <input type="hidden" name="user_id" value="<%= user._id %>">
+
+      <div class="mb-3 text-center">
+        <label for="name">Name</label>
+        <input type="text" name="name" value="<%= user.name %>" id="name" required>
+      </div>
+
+      <div class="mb-3 text-center">
+        <label for="email">Email</label>
+        <input type="email" name="email" value="<%= user.email %>"  id="email">
+      </div>
+
+      <div class="mb-3 text-center">
+        <label for="mno">Mobile</label>
+        <input type="text" name="mno" value="<%= user.mobile %>"  id = "mno"  pattern="[0-9]{10}" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">Update Profile</button>
+
+    </form>
+
+  </div>
+
+</div>
+
+<%- include('../layouts/footer') %>

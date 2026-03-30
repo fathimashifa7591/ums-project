@@ -1,0 +1,36 @@
+
+
+
+
+<%- include('../layouts/header') %>
+
+<div class="container d-flex justify-content-center align-items-center min-vh-100 ">
+
+
+<div class="me-5">
+ <h2>Forget Password:</h2>
+</div>
+ 
+
+
+
+<form action="/admin/forget" method="post">
+  <input type="email" name="email" placeholder="Enter Email" required />
+  <input type="submit" value="Send Reset Link" />
+</form>
+
+
+
+
+</div>
+
+<div class="text-center">
+  <% if (typeof message !== 'undefined') { %>
+<h4><%= message %></h4>
+<% } %>
+</div>
+
+
+<%- include('../layouts/footer') %>
+
+

@@ -1,0 +1,48 @@
+<%- include('../layouts/header') %>
+
+<div class="container d-flex flex-column justify-content-center align-items-center min-vh-100 ">
+
+  <div class="p-5 text-center">
+     <h1>Add New User</h1>
+  </div>
+ 
+
+  <div class="text-center p-5 card" style="max-width: 550px;width: 100%;">
+
+    <form action="/admin/new-user" method="post" enctype="multipart/form-data">
+        <label for="Name">Name:</label>
+  <input type="text" name="name" placeholder="Enter Name" id="Name" required />
+  <br /><br />
+  <label for="email">Email:</label>
+  <input type="email" name="email" placeholder="Enter Email" id="email" required />
+  <br /><br />
+  <label for="mno">Mobile</label>
+  <input type="text" name="mno" placeholder="Enter Mobile" id="mno"  pattern="[0-9]{10}" required />
+  <br /><br />
+<label for="img">Image:</label>
+  <input type="file" name="image" id="img" />
+  <br /><br />
+
+
+
+  <input type="submit" value="Add User" class="btn btn-primary" />
+</form>
+
+  </div>
+
+
+  <div class="p-5 text-center">
+
+    <% if (typeof message !== 'undefined') { %>
+<p style="color: red"><%= message %></p>
+<% } %>
+<a href="/admin/dashboard">Go Back</a>
+
+  </div>
+
+
+
+</div>
+
+
+<%- include('../layouts/footer') %>
