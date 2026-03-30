@@ -1,8 +1,8 @@
 const sessionSecret = "mysiteSessionsecret";
 
 
-const emailUser = "shifause@gmail.com";
-const emailPassword = "lbhvecgzrlnoctee" ;
+const emailUser = "";
+const emailPassword = "" ;
 
 
 module.exports = {
